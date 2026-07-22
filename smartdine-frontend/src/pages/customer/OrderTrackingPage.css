@@ -1,0 +1,244 @@
+.tracking-page {
+  min-height: 100vh;
+  background: #f8faf9;
+  padding-bottom: 40px;
+}
+
+.tracking-header {
+  padding: 40px 24px 32px;
+  text-align: center;
+  color: white;
+}
+
+.track-status-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.track-status-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.track-status-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 20px;
+}
+
+.track-meta {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+}
+
+.progress-section {
+  background: white;
+  padding: 28px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  overflow-x: auto;
+}
+
+.progress-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  min-width: 500px;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  flex: 1;
+}
+
+.step-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #9ca3af;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #e5e7eb;
+  transition: all 0.4s;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-step.done .step-circle {
+  background: #dcfce7;
+  border-color: #14532D;
+  color: #14532D;
+}
+
+.progress-step.active .step-circle {
+  background: #14532D;
+  border-color: #14532D;
+  color: white;
+  box-shadow: 0 0 0 6px rgba(20,83,45,0.15);
+  transform: scale(1.1);
+}
+
+.step-line {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: #e5e7eb;
+  z-index: 0;
+}
+
+.step-line.done { background: #14532D; }
+
+.step-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.progress-step.done .step-label, .progress-step.active .step-label {
+  color: #14532D;
+}
+
+.tracking-content {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-items-card, .feedback-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.order-items-card h3, .feedback-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #14532D;
+  margin-bottom: 16px;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.track-item:last-child { border-bottom: none; }
+
+.track-item-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.track-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.track-item-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+.track-item-note {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.track-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.track-item-qty {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.track-item-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #14532D;
+}
+
+.track-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  margin-top: 6px;
+  border-top: 2px solid #f3f4f6;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: #1f2937;
+}
+
+.feedback-stars {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.star-btn:hover { transform: scale(1.3); }
+
+.track-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  gap: 16px;
+  text-align: center;
+}
+
+.track-error h3 {
+  font-size: 20px;
+  color: #374151;
+}
