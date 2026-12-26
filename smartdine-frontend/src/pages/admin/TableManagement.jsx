@@ -96,7 +96,7 @@ export default function TableManagement() {
         ) : (
           <div className="tables-grid">
             {tables.map(table => {
-              const targetUrl = table.qrCodeUrl || `http://localhost:5173/table/${table.tableNumber}`;
+              const targetUrl = table.qrCodeUrl || `${window.location.origin}/table/${table.tableNumber}`;
               const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(targetUrl)}`;
 
               return (

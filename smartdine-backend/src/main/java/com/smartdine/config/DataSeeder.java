@@ -4,6 +4,7 @@ import com.smartdine.entity.*;
 import com.smartdine.enums.UserRole;
 import com.smartdine.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -20,6 +21,9 @@ public class DataSeeder implements CommandLineRunner {
     @Autowired private FoodRepository foodRepository;
     @Autowired private TableRepository tableRepository;
     @Autowired private PasswordEncoder passwordEncoder;
+
+    @Value("${app.frontend-url:http://localhost:5173}")
+    private String frontendUrl;
 
     @Override
     public void run(String... args) {
@@ -65,7 +69,7 @@ public class DataSeeder implements CommandLineRunner {
         if (tableRepository.count() == 0) {
             for (int i = 1; i <= 20; i++) {
                 RestaurantTable table = new RestaurantTable(i);
-                table.setQrCodeUrl("http://localhost:5173/table/" + i);
+                table.setQrCodeUrl(frontendUrl.replaceAll("/$", "") + "/table/" + i);
                 tableRepository.save(table);
             }
         }
